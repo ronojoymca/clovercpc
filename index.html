@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clover CPC - Operational Value & ROI Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+  <!-- Chart.js CDN for interactive visual graphs -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <!-- --- TOP HORIZONTAL NAVIGATION BAR --- -->
+  <header class="top-navbar">
+    <div class="nav-brand-section">
+      <span class="brand-text">Clover CPC</span>
+    </div>
+    
+    <nav>
+      <ul class="top-nav-menu">
+        <li class="top-nav-item active">
+          <a class="top-nav-link" data-tab="overview">Overview</a>
+        </li>
+        <li class="top-nav-item">
+          <a class="top-nav-link" data-tab="matrix">Operations Matrix</a>
+        </li>
+        <li class="top-nav-item">
+          <a class="top-nav-link" data-tab="roi">ROI Simulator</a>
+        </li>
+        <li class="top-nav-item">
+          <a class="top-nav-link" data-tab="api">Developer API</a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="top-nav-actions">
+      <!-- Theme Switcher -->
+      <button class="theme-switch-btn" id="theme-toggle-btn">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+        </svg>
+        Dark Mode
+      </button>
+
+      <div class="navbar-user-info">
+        <span>dev@localhost</span>
+        <span class="role-badge">Owner</span>
+      </div>
+      
+      <button class="signout-btn">Sign out</button>
+
+      <button class="mobile-hamburger" id="menu-toggle-btn" title="Toggle Menu">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- --- MAIN LAYOUT CONTAINER --- -->
+  <main class="main-container">
+    
+    <!-- Page Header Title Row -->
+    <div class="page-header-row">
+      <h1 class="page-title">Overview</h1>
+      <span class="page-subtitle">Signed in as dev@localhost.</span>
+    </div>
+
+    <!-- Live activity simulation control on dashboard top right -->
+    <div style="display: flex; justify-content: flex-end; align-items: center; gap: 12px; margin-top: -12px;">
+      <span style="font-size: 0.8rem; font-weight: 600; color: var(--text-secondary);">Live Simulation Mode</span>
+      <label class="sim-switch">
+        <input type="checkbox" id="sim-toggle">
+        <span class="slider"></span>
+      </label>
+      <div class="sim-pulse-dot"></div>
+    </div>
+
+    <!-- ================= TAB 1: OVERVIEW DASHBOARD ================= -->
+    <section class="dashboard-view active" id="overview-tab-view">
+      
+      <!-- Top Summary Cards -->
+      <div class="kpi-row">
+        <div class="kpi-card">
+          <span class="kpi-card-title">Financial Value Created</span>
+          <div class="kpi-card-value">
+            <span id="header-min-val">₹2.26L</span> - <span id="header-max-val">₹7.77L</span>
+          </div>
+          <span class="kpi-card-sub">Estimated monthly operational savings</span>
+        </div>
+        
+        <div class="kpi-card">
+          <span class="kpi-card-title">Monitored Indicators</span>
+          <div class="kpi-card-value" id="header-total-processes">30</div>
+          <span class="kpi-card-sub">Operational processes analyzed</span>
+        </div>
+
+        <div class="kpi-card">
+          <span class="kpi-card-title">Leakage Prevention</span>
+          <div class="kpi-card-value" id="header-shield-val" style="font-size: 1.6rem; color: var(--accent-emerald);">
+            ₹5.40L - ₹18.00L
+          </div>
+          <span class="kpi-card-sub">Revenue leakage shielded monthly</span>
+        </div>
+      </div>
+
+      <!-- Two-Column Layout: System Status & Donut Chart -->
+      <div class="overview-analytics-grid">
+        
+        <!-- Left Side: System Status & Pillars Breakdown -->
+        <div style="display: flex; flex-direction: column; gap: 24px;">
+          
+
+          <!-- Value Pillars Progress Card -->
+          <div class="panel-card">
+            <h3 class="panel-card-title">
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+              Value Pillars breakdown
+            </h3>
+            
+            <div class="pillars-container">
+              <!-- Revenue -->
+              <div class="pillar-item">
+                <div class="pillar-info-row">
+                  <span class="pillar-label">Revenue Accelerators</span>
+                  <span class="pillar-value" id="pillar-revenue-val">₹0</span>
+                </div>
+                <div class="progress-bar-bg">
+                  <div class="progress-bar-fill revenue" id="pillar-revenue-bar"></div>
+                </div>
+              </div>
+              
+              <!-- Leakage -->
+              <div class="pillar-item">
+                <div class="pillar-info-row">
+                  <span class="pillar-label">Leakage Shielding</span>
+                  <span class="pillar-value" id="pillar-leakage-val" style="color: var(--accent-emerald);">₹0</span>
+                </div>
+                <div class="progress-bar-bg">
+                  <div class="progress-bar-fill leakage" id="pillar-leakage-bar"></div>
+                </div>
+              </div>
+
+              <!-- Velocity -->
+              <div class="pillar-item">
+                <div class="pillar-info-row">
+                  <span class="pillar-label">Velocity Optimizers</span>
+                  <span class="pillar-value" id="pillar-velocity-val" style="color: #438da8;">₹0</span>
+                </div>
+                <div class="progress-bar-bg">
+                  <div class="progress-bar-fill velocity" id="pillar-velocity-bar"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Right Side: Donut Chart -->
+        <div class="panel-card" style="justify-content: center;">
+          <h3 class="panel-card-title">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 3.055A9.003 9.003 0 1020.945 13H11V3.055z" />
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z" />
+            </svg>
+            Business Stream Share
+          </h3>
+          <div class="chart-frame" style="min-height: 240px;">
+            <canvas id="streamDonutChart"></canvas>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Large Chart: Distribution Bar -->
+      <div class="panel-card">
+        <h3 class="panel-card-title">Value Distribution by Operational Category</h3>
+        <div class="chart-frame">
+          <canvas id="valueDistributionChart"></canvas>
+        </div>
+      </div>
+
+      <!-- AI Insights Panel -->
+      <div class="panel-card">
+        <h3 class="panel-card-title">Value Bifurcation Insights</h3>
+        <div class="insights-row">
+          <div class="insight-card">
+            <div class="insight-header rev">Revenue Accelerators</div>
+            <p class="insight-body">
+              Outbound Call Campaigns, Offer Rolling, and Occupancy Management drive top-line conversions. These processes represent <strong>direct cash-generating capacity</strong>.
+            </p>
+          </div>
+          
+          <div class="insight-card">
+            <div class="insight-header leak">Leakage Shielding</div>
+            <p class="insight-body">
+              Stock audits, Room rate audits, and Bank Reconciliations prevent <strong>revenue leakage</strong>, directly preserving bottom-line profit margins and eliminating fraud risks.
+            </p>
+          </div>
+
+          <div class="insight-card">
+            <div class="insight-header vel">Velocity Optimizers</div>
+            <p class="insight-body">
+              Automated KOT printing, electronic bill submission, and digital check-ins speed up operational cycles, reducing labor hours and improving guest satisfaction scores.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Simulation logs -->
+      <div class="sim-logs-container" id="sim-logs-container" style="display: none;">
+        <div class="sim-logs-header">
+          <div class="sim-logs-title">
+            <div class="sim-pulse-indicator"></div>
+            <span>Simulation Event Streams</span>
+          </div>
+          <span style="font-size: 0.75rem; color: var(--text-muted);">Real-time Clover CPC events</span>
+        </div>
+        <div class="sim-list" id="sim-log-list">
+          <!-- Logs will inject here -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 2: OPERATIONS MATRIX ================= -->
+    <section class="dashboard-view" id="matrix-tab-view">
+      <div class="controls-row">
+        <div class="search-container">
+          <svg class="search-svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <input type="text" class="search-field" id="matrix-search" placeholder="Filter processes, descriptions, value columns...">
+        </div>
+        
+        <div class="filter-container">
+          <select class="select-field" id="matrix-filter">
+            <!-- Dynamically populated -->
+          </select>
+        </div>
+      </div>
+
+      <!-- Accordion Grid -->
+      <div class="accordion-group" id="matrix-accordion-container">
+        <!-- Injected dynamic content -->
+      </div>
+    </section>
+
+    <!-- ================= TAB 3: ROI CALCULATOR ================= -->
+    <section class="dashboard-view" id="roi-tab-view">
+      <div class="roi-split">
+        
+        <!-- Left Side: Controls Panel -->
+        <div class="panel-card">
+          <h3 class="panel-card-title">Clover CPC Variables</h3>
+          
+          <!-- Rooms Slider -->
+          <div class="slider-group">
+            <div class="slider-header">
+              <span>Hotel Keys (Rooms)</span>
+              <span class="slider-badge" id="roi-rooms-val">80</span>
+            </div>
+            <input type="range" class="custom-range" id="roi-rooms" min="10" max="300" value="80">
+          </div>
+          
+          <!-- ARR Slider -->
+          <div class="slider-group">
+            <div class="slider-header">
+              <span>Average Room Rate (ARR)</span>
+              <span class="slider-badge" id="roi-arr-val">₹4,500</span>
+            </div>
+            <input type="range" class="custom-range" id="roi-arr" min="1000" max="25000" step="250" value="4500">
+          </div>
+          
+          <!-- Occupancy Slider -->
+          <div class="slider-group">
+            <div class="slider-header">
+              <span>Average Occupancy Rate</span>
+              <span class="slider-badge" id="roi-occupancy-val">65%</span>
+            </div>
+            <input type="range" class="custom-range" id="roi-occupancy" min="20" max="100" value="65">
+          </div>
+
+          <!-- License Slider -->
+          <div class="slider-group">
+            <div class="slider-header">
+              <span>Clover CPC Monthly License</span>
+              <span class="slider-badge" id="roi-license-val">₹35,000</span>
+            </div>
+            <input type="range" class="custom-range" id="roi-license" min="5000" max="150000" step="1000" value="35000">
+          </div>
+
+          <!-- Selection Tiles -->
+          <div class="tiles-box">
+            <span style="font-size: 0.85rem; font-weight: 700; color: var(--text-primary);">Automated Modules</span>
+            <div class="tiles-grid">
+              <div class="tile-checkbox checked" data-area="Reservations">
+                <div class="tile-dot"></div>
+                <span>Reservations</span>
+                <input type="checkbox" checked>
+              </div>
+
+              <div class="tile-checkbox checked" data-area="Payment Collection">
+                <div class="tile-dot"></div>
+                <span>Collections</span>
+                <input type="checkbox" checked>
+              </div>
+
+              <div class="tile-checkbox checked" data-area="Food Order">
+                <div class="tile-dot"></div>
+                <span>Food Order</span>
+                <input type="checkbox" checked>
+              </div>
+
+              <div class="tile-checkbox checked" data-area="Food Bill">
+                <div class="tile-dot"></div>
+                <span>Food Bill</span>
+                <input type="checkbox" checked>
+              </div>
+
+              <div class="tile-checkbox checked" data-area="Internal Audit">
+                <div class="tile-dot"></div>
+                <span>Internal Audit</span>
+                <input type="checkbox" checked>
+              </div>
+
+              <div class="tile-checkbox checked" data-area="Accounts">
+                <div class="tile-dot"></div>
+                <span>Accounts</span>
+                <input type="checkbox" checked>
+              </div>
+
+              <div class="tile-checkbox checked" data-area="H.R.">
+                <div class="tile-dot"></div>
+                <span>Human Resources</span>
+                <input type="checkbox" checked>
+              </div>
+
+              <div class="tile-checkbox checked" data-area="MIS Report">
+                <div class="tile-dot"></div>
+                <span>MIS Reporting</span>
+                <input type="checkbox" checked>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Right Side: Gauge & Metrics -->
+        <div style="display: flex; flex-direction: column; gap: 24px;">
+          <!-- Gauge Speedometer -->
+          <div class="speed-panel">
+            <span class="panel-card-title" style="font-size:1.05rem;">Clover CPC Annual ROI</span>
+            <div class="speed-gauge">
+              <div class="speed-bg"></div>
+              <div class="speed-fill" id="gauge-fill"></div>
+              <div class="speed-text">
+                <span class="speed-val" id="gauge-val">0%</span>
+                <span class="speed-lbl">ROI Value</span>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Metrics breakdown -->
+          <div class="metrics-box">
+            <h3 class="panel-card-title" style="font-size:1.05rem;">Savings Projections</h3>
+            
+            <div class="box-row">
+              <span class="box-lbl">Est. Monthly Savings</span>
+              <span class="box-val" id="res-monthly-savings">₹0</span>
+            </div>
+            
+            <div class="box-row">
+              <span class="box-lbl">Annualized Savings</span>
+              <span class="box-val" id="res-yearly-savings">₹0</span>
+            </div>
+
+            <div class="box-row">
+              <span class="box-lbl">Annual Licensing Fee</span>
+              <span class="box-val" id="res-license-cost">₹0</span>
+            </div>
+
+            <div class="box-row" style="border-bottom:none;">
+              <span class="box-lbl" style="color:var(--text-primary);">Net Annualized Profit (Value)</span>
+              <span class="box-val highlight" id="res-net-profit">₹0</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= TAB 4: DEVELOPER API INFO ================= -->
+    <section class="dashboard-view" id="api-tab-view">
+      <div class="panel-card" style="gap: 10px;">
+        <h3 style="color: var(--accent-gold);">Clover CPC API Integration</h3>
+        <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5;">
+          Developer spec guides for linking dashboard values to a server database.
+        </p>
+      </div>
+
+      <div class="roi-split" style="margin-top: 24px;">
+        <!-- Endpoint 1 -->
+        <div class="panel-card">
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <span style="font-size: 0.72rem; font-weight:700; background-color:var(--accent-gold); color:white; padding:3px 8px; border-radius:4px;">GET</span>
+            <span style="font-family: monospace; font-size: 0.88rem; font-weight:600; color:var(--text-primary);">/api/v1/cpc/indicators</span>
+          </div>
+          <p style="font-size: 0.8rem; color: var(--text-secondary);">
+            Fetches all operational indicators and value ranges.
+          </p>
+          <div class="spec-box">
+<pre>{
+  "status": "success",
+  "data": [
+    {
+      "kpa": "Reservations",
+      "indicator": "Enquiry Call/In-Bound",
+      "financialValue": "Converts enquiries into bookings",
+      "minMonthlyValue": 250000,
+      "maxMonthlyValue": 500000,
+      "pillar": "revenue",
+      "stream": "rooms"
+    },
+    ...
+  ]
+}</pre>
+          </div>
+        </div>
+
+        <!-- Endpoint 2 -->
+        <div class="panel-card">
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <span style="font-size: 0.72rem; font-weight:700; background-color:var(--accent-emerald); color:white; padding:3px 8px; border-radius:4px;">POST</span>
+            <span style="font-family: monospace; font-size: 0.88rem; font-weight:600; color:var(--text-primary);">/api/v1/cpc/roi/calculate</span>
+          </div>
+          <p style="font-size: 0.8rem; color: var(--text-secondary);">
+            Submits simulation inputs to calculate net annual software value.
+          </p>
+          <div class="spec-box">
+<pre>// Request
+{
+  "keys": 80,
+  "roomRate": 4500,
+  "occupancyPct": 65,
+  "licenseFee": 35000,
+  "activeKpas": ["Reservations", "Food Bill"]
+}
+
+// Response
+{
+  "monthlySavings": 1285000,
+  "yearlySavings": 15420000,
+  "licenseAnnual": 420000,
+  "netProfit": 15000000,
+  "roiPct": 3571.4
+}</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+  </main>
+
+  <!-- --- FOOTER --- -->
+  <footer class="main-footer">
+    <div class="footer-inner">
+      <span>&copy; 2026 Clover Admin CPC Dashboard. All rights reserved.</span>
+      <div class="footer-link-list">
+        <a href="https://ap.wps.com/cms/docs/d/cbCaen7SFLw7KqpO" target="_blank" class="footer-link-item">Documentation Source</a>
+        <span>&bull;</span>
+        <a href="https://ap.wps.com/cms/module/common/loadPlatform/?sid=cbCaekiKCcpOD02m&v=v2" target="_blank" class="footer-link-item">Platform Modules</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
