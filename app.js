@@ -1129,4 +1129,25 @@ window.addEventListener('DOMContentLoaded', () => {
       if (link) link.click();
     });
   }
+
+  // Export PDF Button Click
+  const btnExportPdf = document.getElementById('btn-export-pdf');
+  if (btnExportPdf) {
+    btnExportPdf.addEventListener('click', () => {
+      window.print();
+    });
+  }
+});
+
+// print event listeners for expanding accordions
+window.addEventListener('beforeprint', () => {
+  document.querySelectorAll('.accordion-item').forEach(card => {
+    card.classList.add('expanded');
+    const body = card.querySelector('.accordion-drawer');
+    if (body) body.style.maxHeight = 'none';
+  });
+});
+
+window.addEventListener('afterprint', () => {
+  renderOperationsMatrix();
 });

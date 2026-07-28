@@ -1128,3 +1128,118 @@ h1, h2, h3, h4, .brand-name, .page-title {
     grid-template-columns: 1fr;
   }
 }
+
+@media print {
+  /* Hide interactive elements */
+  .top-navbar, 
+  .theme-switch-btn, 
+  .signout-btn, 
+  .mobile-hamburger, 
+  .btn-row, 
+  .sim-logs-container, 
+  .sim-switch, 
+  .sim-pulse-dot, 
+  #btn-export-pdf,
+  .custom-range {
+    display: none !important;
+  }
+  
+  /* Reset page sizing and background */
+  body {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    font-size: 11pt;
+  }
+  
+  .main-container {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    gap: 24px !important;
+  }
+
+  /* Force all tab views to display sequentially */
+  .dashboard-view {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 24px !important;
+    page-break-after: always;
+    break-after: page;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  /* Title per view to make it look like a document report */
+  .dashboard-view::before {
+    font-family: 'Lora', serif;
+    font-size: 1.6rem;
+    font-weight: bold;
+    color: #0f342b;
+    border-bottom: 2px solid #c5922e;
+    padding-bottom: 8px;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+    display: block;
+  }
+  
+  #overview-tab-view::before { content: "1. Overview Dashboard"; }
+  #matrix-tab-view::before { content: "2. Operations Matrix"; }
+  #roi-tab-view::before { content: "3. ROI Projections Simulator"; }
+  #api-tab-view::before { content: "4. Developer API Specifications"; }
+
+  /* Style elements for static printout */
+  .kpi-card, .panel-card, .system-panel, .speed-panel, .metrics-box {
+    border: 1px solid #ccc !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  /* Ensure gauge looks ok in print */
+  .speed-bg {
+    border-color: #eee !important;
+  }
+
+  .speed-fill {
+    border-bottom-color: #c5922e !important;
+    border-left-color: #c5922e !important;
+  }
+
+  /* Table styling for print */
+  .matrix-table th {
+    background-color: #f5f5f5 !important;
+    color: #000000 !important;
+    border-bottom: 2px solid #000000 !important;
+  }
+  
+  .matrix-table td {
+    border-bottom: 1px solid #eee !important;
+  }
+
+  .accordion-drawer {
+    max-height: none !important;
+    border-top-width: 1px !important;
+    background-color: #ffffff !important;
+  }
+
+  .accordion-item {
+    border: 1px solid #ccc !important;
+    margin-bottom: 12px;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  /* Adjust grid columns for print layout */
+  .overview-analytics-grid {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 20px !important;
+  }
+
+  .roi-split {
+    display: grid !important;
+    grid-template-columns: 1.2fr 0.8fr !important;
+    gap: 20px !important;
+  }
+}
